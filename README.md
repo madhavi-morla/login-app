@@ -23,7 +23,7 @@ This is a simple Angular + Node application that demonstrates user authenticatio
 Clone the repository and install dependencies:
 
 ```bash
-git clone <your-repo-url>
+git clone git@github.com:madhavi-morla/login-app.git
 
 ###FrontEnd:
 cd /login-app/UI/login-app
@@ -55,7 +55,7 @@ ng test
 - Angular 20
 - Angular Material
 - RxJS
-- npx-cookie-service
+- ngx-cookie-service
 
 ### Backend
 
