@@ -1,0 +1,44 @@
+.table-container {
+  position: relative;
+}
+
+.listings-title{
+  margin: 10px 0px 10px 20px;
+}
+
+.custom-table {
+  border: 1px solid #ccc;
+  width: auto;
+  table-layout: auto;
+}
+
+.mat-header-cell, .mat-cell {
+  border: 1px solid #ccc;
+}
+
+
+.no-data-row td {
+  padding: 12px;
+  font-style: italic;
+}
+
+.error-container {
+  display: flex;
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.error-card {
+  margin-bottom: 10px;
+  background-color: #f8d7da;
+  width: fit-content;;
+}
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
