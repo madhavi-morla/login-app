@@ -1,6 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { BehaviorSubject, catchError, Observable, tap } from 'rxjs';
 import { CookieService } from 'ngx-cookie-service';
 
 export interface AuthUser {
@@ -14,7 +14,7 @@ export interface AuthUser {
 export class AuthService {
 
  userSubject = new BehaviorSubject<AuthUser | null>(null); // Initialize with null
-  user$ = this.userSubject.asObservable();
+user$ = this.userSubject.asObservable();
 
   constructor(private http: HttpClient, private cookieService: CookieService) {
     // Initialize user subject by checking cookies - works when app reloads
@@ -38,10 +38,16 @@ export class AuthService {
         console.log('Login successful:', res.user);
         this.userSubject.next(res.user); // Update user subject with logged-in user
         // Store user information in cookies
-        this.cookieService.set('auth_token', res.token); // Store token
-        this.cookieService.set('username', res.user.username);
-        this.cookieService.set('role',res.user.role) // Store user details
+        const expiryDate = new Date();
+        expiryDate.setHours(expiryDate.getHours() + 1);
+        this.cookieService.set('auth_token', res.token,{expires: expiryDate}); // Store token
+        this.cookieService.set('username', res.user.username, {expires: expiryDate}); // Store username
+        this.cookieService.set('role',res.user.role, {expires: expiryDate}) // Store user details
 
+      }),
+      catchError((error: HttpErrorResponse) => {
+        console.error('Login error:', error.message);
+        throw error; // Re-throw the error to be handled by the component
       })
     );
   }
@@ -50,13 +56,6 @@ export class AuthService {
     return this.cookieService.get('auth_token');
   }
 
-  getUser(): string {
-    return (this.cookieService.get('username'));
-  }
-
-  getRole(): string {
-    return this.cookieService.get('role') || 'User';
-  }
 
   logout() {
     // Clear cookies on logout

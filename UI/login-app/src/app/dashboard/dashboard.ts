@@ -1,25 +1,21 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
-import { AuthService } from '../auth/auth-service';
+import { AuthService, AuthUser } from '../auth/auth-service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [MatButtonModule],
+  imports: [MatButtonModule,AsyncPipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
 export class Dashboard {
-
-  userEmail: string | null = null;
-  private authService = inject(AuthService); 
+  private authService = inject(AuthService);
   private router = inject(Router);
-
-
-  ngOnInit() {
-    // Fetch the current user email from AuthService
-    this.userEmail =  this.authService.getUser();
-  } 
+  user$: Observable<AuthUser | null> = this.authService.user$;
 
   navigateToListings() {
     this.router.navigate(['/dashboard/listings']);

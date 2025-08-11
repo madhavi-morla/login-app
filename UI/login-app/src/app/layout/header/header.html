@@ -5,27 +5,23 @@
   @let user = user$ | async;
 
   <!-- If logged in, always show Logout -->
-  <button mat-raised-button *ngIf="user" color="accent" (click)="logout()">Logout</button>
+  <!-- <button mat-raised-button *ngIf="user" color="accent" (click)="logout()">Logout</button> -->
+
+  @if (user) {
+    <button mat-icon-button [matMenuTriggerFor]="profileMenu">
+      <img class="profile-icon" src="user-profile.jpg" alt="Profile Picture">
+    </button>
+    <mat-menu #profileMenu="matMenu">
+      <!-- <button mat-menu-item (click)="goToDashboard()">Dashboard</button> -->
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout</button>
+      </mat-menu>
+  }
 
   <!-- If NOT logged in and on login page → show Home -->
   <button mat-raised-button *ngIf="!user && isLoginPage()" color="accent" (click)="goToHome()">Home</button>
 
   <!-- If NOT logged in and NOT on login page → show Login -->
   <button mat-raised-button *ngIf="!user && !isLoginPage()" color="accent" (click)="goToLogin()">Login</button>
-
-  <!-- @if (user$ | async; as user) {
-    <span>{{ user.username }}</span> 
-    <button mat-raised-button color="accent" (click)="logout()">Logout</button>
-  } @else {
-    <button mat-raised-button color="accent" (click)="login()">Login</button>
-  } -->
-
-  <!-- <div *ngIf="user$ | async as user; else showLogin">
-    <span>Welcome, {{ user.username }}</span>
-    <button mat-button (click)="logout()">Logout</button>
-  </div>
-
-  <ng-template #showLogin>
-    <button mat-raised-button color="accent" (click)="login()">Login</button>
-  </ng-template> -->
 </mat-toolbar>
