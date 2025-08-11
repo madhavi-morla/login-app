@@ -1,24 +1,3 @@
-<!-- <div class="login-container">
-  <mat-card>
-    <mat-card-title>Login</mat-card-title>
-
-    <mat-form-field appearance="fill" class="full-width">
-      <mat-label>Username</mat-label>
-      <input matInput [(ngModel)]="username" />
-    </mat-form-field>
-
-    <mat-form-field appearance="fill" class="full-width">
-      <mat-label>Password</mat-label>
-      <input matInput type="password" [(ngModel)]="password" />
-    </mat-form-field>
-
-    <button mat-raised-button color="primary" (click)="onLogin()">Login</button>
-  </mat-card>
-</div>
- -->
-
-  
-
  <div class="login-container">
   <!-- Error message -->
    @if (errorMessage) {
@@ -34,7 +13,7 @@
   <mat-card>
     <mat-card-title>Login</mat-card-title>
 
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="loginForm" #formDirective="ngForm" (ngSubmit)="onSubmit()">
       <mat-form-field appearance="fill" class="full-width">
         <mat-label>Username</mat-label>
         <input matInput formControlName="username" />

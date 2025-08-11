@@ -16,10 +16,6 @@ import { RouterModule } from '@angular/router';
     Dashboard,
     Listings,
     RouterModule.forChild(DASHBOARD_ROUTES)
-  ],
-  exports: [
-    Dashboard,
-    Listings
   ]
 })
 export class DashboardModule { }

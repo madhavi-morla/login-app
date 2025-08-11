@@ -1,17 +1,32 @@
-import { Injectable } from '@angular/core';
-import { CanActivate, Router, RouterLink } from '@angular/router';
+import { inject, Injectable } from '@angular/core';
+import { CanActivate, CanActivateFn, Router } from '@angular/router';
 import { AuthService } from './auth-service';
 
 
-@Injectable({ providedIn: 'root' })
-export class AuthGuard implements CanActivate {
-  constructor(private authService: AuthService, private router: Router) {}
+export function isAuthenticated(): CanActivateFn {
+  return (route, state) => {
+      const authService = inject(AuthService);
+      const router = inject(Router);
+      const token = authService.getToken(); 
+      if (!token) {
+        return router.parseUrl('/login'); // User is not authenticated
+      } else {
+        return true; // User is authenticated
+      }
+    }
+  
+}
 
-  canActivate(): boolean {
-    // Check if the user is authenticated by checking the token
-    const token = this.authService.getToken();
-    if (token) return true;
-    this.router.navigate(['/login']);
-    return false;
-  }
+export function UserIsNotAuthenticated(): CanActivateFn {
+  return (route) => {
+      const authService = inject(AuthService);
+      const router = inject(Router);
+      const token = authService.getToken(); 
+      if (token) {
+        return router.parseUrl('/dashboard'); // User is authenticated
+      }
+      return true; // User is not authenticated
+      
+    }
+  
 }

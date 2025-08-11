@@ -1,4 +1,9 @@
 <div class="center-content">
   <h2>Welcome to MyApp</h2>
+   @if (user$ | async; as user) {
+    <p>{{ user.username }}!</p>
+   } @else {
+    <p>You are not logged in.</p>
   <p>Please click Login to continue.</p>
+   }
 </div>

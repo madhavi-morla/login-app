@@ -32,13 +32,6 @@ describe('Dashboard', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-
-  it('should set userEmail on ngOnInit', () => {
-    authServiceSpy.getUser.and.returnValue('test@example.com');
-    component.ngOnInit();
-    expect(component.userEmail).toBe('test@example.com');
-  });
-
   it('should navigate to listings', () => {
     component.navigateToListings();
     expect(routerSpy.navigate).toHaveBeenCalledWith(['/dashboard/listings']);

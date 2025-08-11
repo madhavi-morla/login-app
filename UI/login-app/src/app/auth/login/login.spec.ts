@@ -48,8 +48,10 @@ describe('Login', () => {
 
   it('should set error message on failed login', () => {
     component.loginForm.setValue({ username: 'test', password: 'wrong' });
-    const message = "Login failed. Please check your credentials and try again."
-    authServiceSpy.login.and.returnValue(throwError(() => new Error(message)));
+    const message = "Invalid username or password. Please try again."
+    authServiceSpy.login.and.returnValue(
+  throwError(() => ({ status: 401, message }))
+);
     component.onSubmit();
     expect(component.errorMessage).toBe(message);
   });
